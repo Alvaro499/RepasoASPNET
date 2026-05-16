@@ -9,6 +9,7 @@ namespace PruebaASPNET.Infrastructure
     {
         public AppDbContext(DbContextOptions<AppDbContext> options): base(options) { }
 
+        //Vincula entidad como tabla en la base de datos
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Products { get; set; }
 
@@ -34,7 +35,7 @@ namespace PruebaASPNET.Infrastructure
             //Restricciones de Product
 
             modelBuilder.Entity<Category>()
-                .Property(p => p.Name)
+                .Property(c => c.Name)
                 .HasMaxLength(100)
                 .IsRequired();
 
